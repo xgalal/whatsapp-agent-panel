@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم وكيل واتساب</title>
+<meta name="theme-color" content="#0b141a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2325d366'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle'%3E🤖%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b141a; --panel:#111b21; --panel2:#1f2c34; --text:#e9edef; --muted:#8696a0;
+    --green:#25d366; --green-dark:#008069; --red:#f15c6d; --amber:#ffcf5c; --border:#222d34;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+  header{display:flex;align-items:center;gap:12px;padding:8px 2px 18px}
+  .logo{width:48px;height:48px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:26px;flex:none}
+  h1{font-size:21px;margin:0}
+  .sub{color:var(--muted);font-size:13px;margin-top:2px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .title{font-size:16px;font-weight:600}
+  .hint{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.6}
+  .switch{position:relative;width:56px;height:32px;flex:none}
+  .switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+  .track{position:absolute;inset:0;background:#374248;border-radius:999px;transition:.2s}
+  .track::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;background:#d1d7db;transition:.2s}
+  .switch input:checked + .track{background:var(--green-dark)}
+  .switch input:checked + .track::after{transform:translateX(-24px);background:var(--green)}
+  .accounts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){.accounts{grid-template-columns:1fr}}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--muted);display:inline-block;margin-inline-end:7px;vertical-align:middle}
+  .dot.connected{background:var(--green);box-shadow:0 0 0 4px rgba(37,211,102,.15)}
+  .dot.needs_linking{background:var(--amber)}
+  .dot.disconnected{background:var(--red)}
+  .num{direction:ltr;unicode-bidi:embed;color:var(--muted);font-size:14px}
+  .stat{margin-top:12px;background:var(--panel2);border-radius:12px;padding:10px 12px;font-size:14px}
+  .seg{display:flex;background:var(--panel2);border-radius:12px;padding:4px;margin-top:12px}
+  .seg button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:14px;padding:9px 4px;border-radius:9px;cursor:pointer}
+  .seg button.active{background:var(--green-dark);color:#fff;font-weight:600}
+  textarea{width:100%;background:var(--panel2);border:1px solid var(--border);border-radius:12px;color:var(--text);
+    font:inherit;font-size:15px;padding:12px;margin-top:10px;min-height:84px;resize:vertical}
+  textarea:focus{outline:2px solid var(--green-dark)}
+  .saved{color:var(--green);font-size:13px;min-height:18px;margin-top:8px}
+  .sync{color:var(--muted);font-size:13px;text-align:center;margin-top:6px}
+  #login{text-align:center;padding:56px 20px}
+  .gbtn{background:#fff;color:#1f1f1f;border:0;border-radius:999px;font:inherit;font-weight:600;font-size:16px;
+    padding:13px 26px;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+  .err{color:var(--red);font-size:14px;margin-top:14px;line-height:1.7}
+  .hidden{display:none!important}
+  .signout{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+  .numin{width:84px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;color:var(--text);font:inherit;padding:9px;text-align:center;flex:none}
+  .guard{display:flex;gap:9px;padding:7px 0;font-size:14px;line-height:1.6}
+  .guard b{color:var(--green);flex:none}
+  .guard span{color:var(--muted)}
+  select.numin{width:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🤖</div>
+    <div>
+      <h1>لوحة تحكم وكيل واتساب</h1>
+      <div class="sub">سير ألكس — مساعد جلال</div>
+    </div>
+  </header>
+
+  <div id="login" class="card">
+    <p class="hint" style="font-size:15px">اللوحة دي خاصة بجلال بس.<br>سجّل دخول بإيميلك الأساسي عشان تتحكم في الوكيل.</p>
+    <button class="gbtn" id="loginBtn">
+      <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.8-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.6 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+      تسجيل الدخول بجوجل
+    </button>
+    <div class="err" id="loginErr"></div>
+  </div>
+
+  <main id="panel" class="hidden">
+    <div class="card">
+      <div class="row">
+        <div>
+          <div class="title">الوكيل كله</div>
+          <div class="hint">تشغيل أو إيقاف الرد التلقائي على الحسابين</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="enabled"><span class="track"></span></label>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <div>
+          <div class="title">وضع التجربة</div>
+          <div class="hint">يجهّز الردود وما يبعتهاش</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="dryRun"><span class="track"></span></label>
+      </div>
+    </div>
+
+    <div class="accounts">
+      <div class="card">
+        <div class="row">
+          <div>
+            <div class="title"><span class="dot" id="personalDot"></span>الواتساب العادي</div>
+            <div class="num" id="personalNumber">01026829385</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="personalEnabled"><span class="track"></span></label>
+        </div>
+        <div class="stat" id="personalStat">لسه ما اتزامنتش</div>
+        <div class="seg" id="personalScope">
+          <button data-value="all">كل المحادثات</button>
+          <button data-value="work">الشغل بس</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <div>
+            <div class="title"><span class="dot" id="businessDot"></span>واتساب البيزنس</div>
+            <div class="num" id="businessNumber">01097902434</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="businessEnabled"><span class="track"></span></label>
+        </div>
+        <div class="stat" id="businessStat">لسه ما اتزامنتش</div>
+        <div class="seg" id="businessScope">
+          <button data-value="all">كل المحادثات</button>
+          <button data-value="work">الشغل بس</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">🛡️ الحماية من الحظر</div>
+      <div class="hint">الحاجات اللي شغالة دايمًا عشان حسابك ما يتوقفش من واتساب</div>
+      <div style="margin-top:10px">
+        <div class="guard"><b>✓</b><div>بيرد بس على اللي بيكلمك الأول <span>— عمره ما بيبدأ محادثة مع حد ولا بيبعت رسائل جماعية، وده أهم سبب للحظر</span></div></div>
+        <div class="guard"><b>✓</b><div>محادثات خاصة بس <span>— ما بيردش في جروبات ولا قنوات ولا حالات</span></div></div>
+        <div class="guard"><b>✓</b><div>ردود مختلفة كل مرة <span>— الذكاء الاصطناعي بيكتب رد جديد، مش رسالة ثابتة بتتكرر</span></div></div>
+        <div class="guard"><b>✓</b><div>بيستنى قبل ما يرد <span>— تأخير طبيعي حسب طول الرد، مش رد فوري آلي</span></div></div>
+        <div class="guard"><b>✓</b><div>حدود للردود <span>— سقف في الساعة وفي اليوم لكل حساب ولكل شخص</span></div></div>
+        <div class="guard"><b>✓</b><div>بيقف لو حد قال «وقف» <span>— وبيقف 3 ساعات في أي محادثة انت رديت فيها بنفسك</span></div></div>
+        <div class="guard"><b>✓</b><div>مش ظاهر أونلاين طول الوقت <span>— الحساب مش متعلم إنه متصل دايمًا</span></div></div>
+      </div>
+
+      <div class="row" style="margin-top:16px">
+        <div>أقصى ردود لنفس الشخص في الساعة</div>
+        <input type="number" class="numin" id="maxRepliesPerChatPerHour" min="1" max="1000">
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>أقصى ردود للحساب كله في الساعة</div>
+        <input type="number" class="numin" id="maxRepliesPerAccountPerHour" min="1" max="1000">
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>أقصى ردود للحساب كله في اليوم</div>
+        <input type="number" class="numin" id="maxRepliesPerAccountPerDay" min="1" max="10000">
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>الانتظار قبل الرد (ثواني)</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input type="number" class="numin" id="minDelaySeconds" min="0" max="60" step="0.5" style="width:70px">
+          <span class="hint">لـ</span>
+          <input type="number" class="numin" id="maxDelaySeconds" min="0" max="120" step="0.5" style="width:70px">
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>أقل فاصل بين رد والتاني (ثواني)</div>
+        <input type="number" class="numin" id="minGapSeconds" min="0" max="60" step="0.5">
+      </div>
+      <div class="row" style="margin-top:16px">
+        <div>
+          <div>إظهار «بيكتب الآن»</div>
+          <div class="hint">يبان إنه بيكتب قبل ما يبعت الرد</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="showTyping"><span class="track"></span></label>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <div>
+          <div>ساعات الهدوء</div>
+          <div class="hint">ما يردش خالص في الوقت ده</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="quietHoursEnabled"><span class="track"></span></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>من الساعة</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select class="numin" id="quietStart"></select>
+          <span class="hint">لـ</span>
+          <select class="numin" id="quietEnd"></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">أرقام ممنوع يرد عليها</div>
+      <div class="hint">كل رقم في سطر لوحده</div>
+      <textarea id="blocklist" placeholder="01001234567"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="title">تعليمات إضافية للوكيل</div>
+      <div class="hint">أسعار، مواعيد، عنوان، أو أسلوب رد معين — هياخدها في اعتباره وهو بيرد</div>
+      <textarea id="extraInstructions" placeholder="مثال: مواعيد الشغل من 10 الصبح لـ 10 بالليل"></textarea>
+      <div class="saved" id="saved"></div>
+    </div>
+
+    <div class="sync" id="syncInfo"></div>
+    <div style="text-align:center;margin-top:10px">
+      <button class="signout" id="signOutBtn">تسجيل الخروج</button>
+    </div>
+  </main>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getFirestore, doc, onSnapshot, setDoc }
+  from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  "apiKey": "AIzaSyCCBo-okaD6D_ekNBktTRa4oYuarl-QLoI",
+  "authDomain": "whatsapp-agent-d63e1.firebaseapp.com",
+  "projectId": "whatsapp-agent-d63e1",
+  "storageBucket": "whatsapp-agent-d63e1.firebasestorage.app",
+  "messagingSenderId": "411675959130",
+  "appId": "1:411675959130:web:621821f18525a1c103dd63"
+};
+const OWNER_EMAIL = "galalmosadmosadelsayed@gmail.com";
+const DEFAULTS = {
+  enabled: true, dryRun: false,
+  personalEnabled: true, businessEnabled: true,
+  personalScope: "all", businessScope: "all",
+  blocklist: "", extraInstructions: "",
+  maxRepliesPerChatPerHour: 20, maxRepliesPerAccountPerHour: 60,
+  maxRepliesPerAccountPerDay: 300,
+  minDelaySeconds: 1.5, maxDelaySeconds: 4.5, minGapSeconds: 2.5,
+  showTyping: true, quietHoursEnabled: false, quietStart: 2, quietEnd: 7
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const settingsRef = doc(db, "agent", "settings");
+const statusRef = doc(db, "agent", "status");
+
+const $ = (id) => document.getElementById(id);
+let settings = { ...DEFAULTS };
+let saveTimer = null;
+let applyingRemote = false;
+
+function showSaved() {
+  $("saved").textContent = "اتحفظ ✓ وبيتنفذ على الوكيل خلال ثواني";
+  clearTimeout(showSaved.t);
+  showSaved.t = setTimeout(() => { $("saved").textContent = ""; }, 3000);
+}
+
+async function save(patch) {
+  settings = { ...settings, ...patch };
+  await setDoc(settingsRef, settings, { merge: true });
+  showSaved();
+}
+
+function saveDebounced(patch) {
+  settings = { ...settings, ...patch };
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => save({}), 700);
+}
+
+function renderSettings() {
+  applyingRemote = true;
+  for (const id of ["enabled", "dryRun", "personalEnabled", "businessEnabled", "showTyping", "quietHoursEnabled"]) {
+    $(id).checked = !!settings[id];
+  }
+  for (const id of ["personalScope", "businessScope"]) {
+    for (const btn of $(id).querySelectorAll("button")) {
+      btn.classList.toggle("active", btn.dataset.value === settings[id]);
+    }
+  }
+  for (const id of ["blocklist", "extraInstructions"]) {
+    if (document.activeElement !== $(id)) $(id).value = settings[id] || "";
+  }
+  for (const id of ["maxRepliesPerChatPerHour", "maxRepliesPerAccountPerHour", "maxRepliesPerAccountPerDay",
+                    "minDelaySeconds", "maxDelaySeconds", "minGapSeconds", "quietStart", "quietEnd"]) {
+    if (document.activeElement !== $(id)) $(id).value = settings[id] ?? DEFAULTS[id];
+  }
+  applyingRemote = false;
+}
+
+const STATUS_TEXT = {
+  connected: "متصل وبيرد",
+  needs_linking: "محتاج ربط من جديد",
+  disconnected: "غير متصل"
+};
+
+function renderStatus(status) {
+  if (!status) return;
+  for (const account of ["personal", "business"]) {
+    const state = status[account + "Status"] || "disconnected";
+    $(account + "Dot").className = "dot " + state;
+    if (status[account + "Number"]) $(account + "Number").textContent = status[account + "Number"];
+    const replies = status[account + "RepliesToday"];
+    $(account + "Stat").textContent =
+      (STATUS_TEXT[state] || state) + (typeof replies === "number" ? ` · رد النهاردة ${replies} مرة` : "");
+  }
+  if (status.syncedAt) {
+    const when = new Date(status.syncedAt).toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
+    $("syncInfo").textContent = "آخر مزامنة مع الوكيل: " + when;
+  }
+}
+
+for (const id of ["enabled", "dryRun", "personalEnabled", "businessEnabled", "showTyping", "quietHoursEnabled"]) {
+  $(id).addEventListener("change", (e) => { if (!applyingRemote) save({ [id]: e.target.checked }); });
+}
+for (const id of ["quietStart", "quietEnd"]) {
+  const select = $(id);
+  for (let hour = 0; hour < 24; hour++) {
+    const option = document.createElement("option");
+    option.value = hour;
+    option.textContent = new Date(2026, 0, 1, hour).toLocaleTimeString("ar-EG", { hour: "numeric" });
+    select.appendChild(option);
+  }
+  select.addEventListener("change", (e) => save({ [id]: Number(e.target.value) }));
+}
+for (const id of ["personalScope", "businessScope"]) {
+  for (const btn of $(id).querySelectorAll("button")) {
+    btn.addEventListener("click", () => save({ [id]: btn.dataset.value }).then(renderSettings));
+  }
+}
+for (const id of ["blocklist", "extraInstructions"]) {
+  $(id).addEventListener("input", (e) => saveDebounced({ [id]: e.target.value }));
+}
+for (const id of ["maxRepliesPerChatPerHour", "maxRepliesPerAccountPerHour", "maxRepliesPerAccountPerDay"]) {
+  $(id).addEventListener("change", (e) => {
+    const value = Math.min(10000, Math.max(1, Math.round(Number(e.target.value) || DEFAULTS[id])));
+    e.target.value = value;
+    save({ [id]: value });
+  });
+}
+for (const id of ["minDelaySeconds", "maxDelaySeconds", "minGapSeconds"]) {
+  $(id).addEventListener("change", (e) => {
+    const value = Math.min(120, Math.max(0, Number(e.target.value) || 0));
+    e.target.value = value;
+    save({ [id]: value });
+  });
+}
+
+$("loginBtn").addEventListener("click", async () => {
+  $("loginErr").textContent = "";
+  try {
+    await signInWithPopup(auth, new GoogleAuthProvider());
+  } catch (err) {
+    $("loginErr").textContent = "ما عرفناش نسجل الدخول، جرّب تاني.";
+  }
+});
+$("signOutBtn").addEventListener("click", () => signOut(auth));
+
+let unsubscribers = [];
+onAuthStateChanged(auth, (user) => {
+  unsubscribers.forEach((fn) => fn());
+  unsubscribers = [];
+  if (!user) {
+    $("login").classList.remove("hidden");
+    $("panel").classList.add("hidden");
+    return;
+  }
+  if (user.email !== OWNER_EMAIL) {
+    $("loginErr").textContent = "الإيميل ده مش إيميل جلال، اللوحة مش هتفتح بيه.";
+    signOut(auth);
+    return;
+  }
+  $("login").classList.add("hidden");
+  $("panel").classList.remove("hidden");
+  unsubscribers.push(onSnapshot(settingsRef, (snap) => {
+    if (!snap.exists()) {
+      setDoc(settingsRef, DEFAULTS);
+      settings = { ...DEFAULTS };
+    } else {
+      settings = { ...DEFAULTS, ...snap.data() };
+    }
+    renderSettings();
+  }));
+  unsubscribers.push(onSnapshot(statusRef, (snap) => {
+    if (snap.exists()) renderStatus(snap.data());
+  }));
+});
+</script>
+</body>
+</html>

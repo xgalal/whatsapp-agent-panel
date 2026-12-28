@@ -187,6 +187,12 @@
     </div>
 
     <div class="card">
+      <div class="title">🧾 طلبات مستنية ردك</div>
+      <div class="hint">طلبات الشغل اللي الوكيل حوّلها ليك</div>
+      <div id="ordersList" style="margin-top:8px"><div class="hint">مفيش طلبات لسه</div></div>
+    </div>
+
+    <div class="card">
       <div class="title">⏸️ محادثات الوكيل واقف فيها</div>
       <div class="hint">محادثات انت رديت فيها بنفسك أو اتحولت ليك أو حد قال وقف</div>
       <div id="pausedList" style="margin-top:8px"><div class="hint">مفيش محادثات موقوفة دلوقتي</div></div>
@@ -280,6 +286,18 @@
         <label class="switch"><input type="checkbox" id="mediaReplyEnabled"><span class="track"></span></label>
       </div>
       <textarea id="mediaReplyText" placeholder="نص الرد على الصور والفويس" style="min-height:56px;margin-top:10px"></textarea>
+      <div class="row" style="margin-top:16px">
+        <div>يفهم الصور والفويس فعلًا<div class="hint">يشوف صورة العطل ويسمع الرسالة الصوتية ويرد على أساسها</div></div>
+        <label class="switch"><input type="checkbox" id="mediaUnderstanding"><span class="track"></span></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>يتابع العميل اللي سكت<div class="hint">رسالة متابعة لطيفة واحدة بس</div></div>
+        <label class="switch"><input type="checkbox" id="followUpEnabled"><span class="track"></span></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>المتابعة بعد كام ساعة سكوت</div>
+        <input type="number" class="numin" id="followUpAfterHours" min="1" max="168">
+      </div>
       <div class="hint" style="margin-top:14px">تعليمات خاصة لحساب البيزنس بس</div>
       <textarea id="businessInstructions" placeholder="مثال: ركّز على طلبات الصيانة والتصميم" style="min-height:56px"></textarea>
       <div class="hint" style="margin-top:12px">تعليمات خاصة للحساب العادي بس</div>
@@ -394,13 +412,13 @@ const DEFAULTS = {
   showTyping: true, quietHoursEnabled: false, quietStart: 2, quietEnd: 7,
   aiLevel: "smart", replyStyle: "natural", creativity: 67,
   historyLimit: 30, manualPauseMinutes: 30, handoffPauseHours: 6,
-  agentName: "ألكس", tone: "professional", dialect: "egyptian", emojiLevel: "few",
+  agentName: "ألكس", tone: "professional", dialect: "egyptian", emojiLevel: "normal",
   useSavedNames: true, askName: false, signature: false, maxReplyChars: 700, greetingText: "",
   serviceMobile: true, serviceComputer: true, serviceDesign: true,
   shopAddress: "", workingHours: "", pricePolicy: "after_check", priceList: "",
   vipNumbers: "", handoffKeywords: "", mediaReplyEnabled: true,
   mediaReplyText: "وصلتني رسالتك، بس أنا بقدر أقرا الكلام المكتوب بس. اكتب لي طلبك هنا وأنا أساعدك على طول، ولو الموضوع محتاج جلال نفسه هبلغه.",
-  businessInstructions: "", personalInstructions: ""
+  businessInstructions: "", personalInstructions: "", mediaUnderstanding: true, followUpEnabled: true, followUpAfterHours: 24
 };
 
 const app = initializeApp(firebaseConfig);
@@ -437,7 +455,7 @@ function saveDebounced(patch) {
 
 function renderSettings() {
   applyingRemote = true;
-  for (const id of ["enabled", "dryRun", "personalEnabled", "businessEnabled", "showTyping", "quietHoursEnabled", "useSavedNames", "askName", "signature", "serviceMobile", "serviceComputer", "serviceDesign", "mediaReplyEnabled"]) {
+  for (const id of ["enabled", "dryRun", "personalEnabled", "businessEnabled", "showTyping", "quietHoursEnabled", "useSavedNames", "askName", "signature", "serviceMobile", "serviceComputer", "serviceDesign", "mediaReplyEnabled", "mediaUnderstanding", "followUpEnabled"]) {
     $(id).checked = !!settings[id];
   }
   for (const id of ["personalScope", "businessScope", "aiLevel", "replyStyle", "tone", "dialect", "emojiLevel", "pricePolicy"]) {
@@ -451,7 +469,7 @@ function renderSettings() {
   }
   for (const id of ["maxRepliesPerChatPerHour", "maxRepliesPerAccountPerHour", "maxRepliesPerAccountPerDay",
                     "minDelaySeconds", "maxDelaySeconds", "minGapSeconds", "quietStart", "quietEnd",
-                    "historyLimit", "manualPauseMinutes", "handoffPauseHours", "maxReplyChars"]) {
+                    "historyLimit", "manualPauseMinutes", "handoffPauseHours", "maxReplyChars", "followUpAfterHours"]) {
     if (document.activeElement !== $(id)) $(id).value = settings[id] ?? DEFAULTS[id];
   }
   applyingRemote = false;
@@ -486,6 +504,15 @@ function renderStatus(status) {
     : "لسه ما ردش النهاردة";
   if (status.aiModel) $("aiModelInfo").textContent = "نموذج الرد الحالي: " + status.aiModel;
 
+  const orders = Array.isArray(status.orders) ? status.orders : [];
+  $("ordersList").innerHTML = orders.length ? "" : '<div class="hint">مفيش طلبات لسه</div>';
+  for (const order of orders) {
+    const row = document.createElement("div");
+    row.className = "activity";
+    const when = order.at ? new Date(order.at).toLocaleString("ar-EG", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "";
+    row.textContent = `${order.name || order.phone} (${order.account === "business" ? "بيزنس" : "عادي"}) — ${order.summary} · ${when}`;
+    $("ordersList").appendChild(row);
+  }
   const paused = Array.isArray(status.pausedChats) ? status.pausedChats : [];
   $("pausedList").innerHTML = paused.length ? "" : '<div class="hint">مفيش محادثات موقوفة دلوقتي</div>';
   for (const chat of paused) {
@@ -532,7 +559,7 @@ function renderStatus(status) {
   }
 }
 
-for (const id of ["enabled", "dryRun", "personalEnabled", "businessEnabled", "showTyping", "quietHoursEnabled", "useSavedNames", "askName", "signature", "serviceMobile", "serviceComputer", "serviceDesign", "mediaReplyEnabled"]) {
+for (const id of ["enabled", "dryRun", "personalEnabled", "businessEnabled", "showTyping", "quietHoursEnabled", "useSavedNames", "askName", "signature", "serviceMobile", "serviceComputer", "serviceDesign", "mediaReplyEnabled", "mediaUnderstanding", "followUpEnabled"]) {
   $(id).addEventListener("change", (e) => { if (!applyingRemote) save({ [id]: e.target.checked }); });
 }
 for (const id of ["quietStart", "quietEnd"]) {
@@ -551,7 +578,7 @@ for (const id of ["personalScope", "businessScope", "aiLevel", "replyStyle", "to
   }
 }
 $("creativity").addEventListener("change", (e) => save({ creativity: Number(e.target.value) }));
-for (const id of ["historyLimit", "manualPauseMinutes", "handoffPauseHours", "maxReplyChars"]) {
+for (const id of ["historyLimit", "manualPauseMinutes", "handoffPauseHours", "maxReplyChars", "followUpAfterHours"]) {
   $(id).addEventListener("change", (e) => {
     const cap = id === "maxReplyChars" ? 1500 : id === "manualPauseMinutes" ? 1440 : 72;
     const value = Math.min(cap, Math.max(0, Number(e.target.value) || DEFAULTS[id]));

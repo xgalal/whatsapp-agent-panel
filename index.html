@@ -246,6 +246,91 @@
       <textarea id="greetingText" placeholder="مثال: أهلًا بيك عند جلال، أنا ألكس مساعده" style="min-height:56px"></textarea>
     </div>
 
+
+    <div class="card">
+      <div class="title">💼 تخصيص واتساب بيزنس</div>
+      <div class="hint">شخصية الوكيل مع العملاء على رقم البيزنس</div>
+      <div class="hint" style="margin-top:12px">اسم الوكيل في الحساب ده</div>
+      <input type="text" id="businessAgentName" class="textin" placeholder="ألكس">
+      <div class="hint" style="margin-top:14px">النبرة</div>
+      <div class="seg" id="businessTone">
+        <button data-value="professional">مهني</button>
+        <button data-value="friendly">ودود</button>
+        <button data-value="light">هزار خفيف</button>
+        <button data-value="formal">رسمي</button>
+      </div>
+      <div class="hint" style="margin-top:14px">اللهجة</div>
+      <div class="seg" id="businessDialect">
+        <button data-value="egyptian">مصري</button>
+        <button data-value="fusha">فصحى مبسطة</button>
+        <button data-value="mirror">نفس لغة العميل</button>
+      </div>
+      <div class="hint" style="margin-top:14px">الإيموجي</div>
+      <div class="seg" id="businessEmoji">
+        <button data-value="none">ممنوع</button>
+        <button data-value="few">قليل</button>
+        <button data-value="normal">عادي</button>
+      </div>
+      <div class="hint" style="margin-top:14px">طول الرد</div>
+      <div class="seg" id="businessReplyStyle">
+        <button data-value="short">مختصر</button>
+        <button data-value="natural">طبيعي</button>
+        <button data-value="detailed">مفصّل</button>
+      </div>
+      <div class="hint" style="margin-top:14px">تحية أول رد في الحساب ده</div>
+      <textarea id="businessGreeting" placeholder="سيبها فاضية لو مش عايز تحية مخصوصة" style="min-height:56px"></textarea>
+      <div class="row" style="margin-top:16px">
+        <div>يفهم الصور والفويس في الحساب ده</div>
+        <label class="switch"><input type="checkbox" id="businessMediaUnderstanding"><span class="track"></span></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>يتابع اللي سكت في الحساب ده</div>
+        <label class="switch"><input type="checkbox" id="businessFollowUp"><span class="track"></span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">📱 تخصيص واتساب العادي</div>
+      <div class="hint">شخصية الوكيل على رقمك العادي مع أهلك وصحابك والعملاء</div>
+      <div class="hint" style="margin-top:12px">اسم الوكيل في الحساب ده</div>
+      <input type="text" id="personalAgentName" class="textin" placeholder="ألكس">
+      <div class="hint" style="margin-top:14px">النبرة</div>
+      <div class="seg" id="personalTone">
+        <button data-value="professional">مهني</button>
+        <button data-value="friendly">ودود</button>
+        <button data-value="light">هزار خفيف</button>
+        <button data-value="formal">رسمي</button>
+      </div>
+      <div class="hint" style="margin-top:14px">اللهجة</div>
+      <div class="seg" id="personalDialect">
+        <button data-value="egyptian">مصري</button>
+        <button data-value="fusha">فصحى مبسطة</button>
+        <button data-value="mirror">نفس لغة العميل</button>
+      </div>
+      <div class="hint" style="margin-top:14px">الإيموجي</div>
+      <div class="seg" id="personalEmoji">
+        <button data-value="none">ممنوع</button>
+        <button data-value="few">قليل</button>
+        <button data-value="normal">عادي</button>
+      </div>
+      <div class="hint" style="margin-top:14px">طول الرد</div>
+      <div class="seg" id="personalReplyStyle">
+        <button data-value="short">مختصر</button>
+        <button data-value="natural">طبيعي</button>
+        <button data-value="detailed">مفصّل</button>
+      </div>
+      <div class="hint" style="margin-top:14px">تحية أول رد في الحساب ده</div>
+      <textarea id="personalGreeting" placeholder="سيبها فاضية لو مش عايز تحية مخصوصة" style="min-height:56px"></textarea>
+      <div class="row" style="margin-top:16px">
+        <div>يفهم الصور والفويس في الحساب ده</div>
+        <label class="switch"><input type="checkbox" id="personalMediaUnderstanding"><span class="track"></span></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>يتابع اللي سكت في الحساب ده</div>
+        <label class="switch"><input type="checkbox" id="personalFollowUp"><span class="track"></span></label>
+      </div>
+    </div>
+
     <div class="card">
       <div class="title">🏪 معلومات الشغل</div>
       <div class="hint">الخدمات اللي الوكيل يعرضها</div>
@@ -418,7 +503,11 @@ const DEFAULTS = {
   shopAddress: "", workingHours: "", pricePolicy: "after_check", priceList: "",
   vipNumbers: "", handoffKeywords: "", mediaReplyEnabled: true,
   mediaReplyText: "وصلتني رسالتك، بس أنا بقدر أقرا الكلام المكتوب بس. اكتب لي طلبك هنا وأنا أساعدك على طول، ولو الموضوع محتاج جلال نفسه هبلغه.",
-  businessInstructions: "", personalInstructions: "", mediaUnderstanding: true, followUpEnabled: true, followUpAfterHours: 24
+  businessInstructions: "", personalInstructions: "", mediaUnderstanding: true, followUpEnabled: true, followUpAfterHours: 24,
+  businessAgentName: "ألكس", businessTone: "professional", businessDialect: "egyptian", businessEmoji: "normal",
+  businessReplyStyle: "natural", businessGreeting: "", businessMediaUnderstanding: true, businessFollowUp: true,
+  personalAgentName: "ألكس", personalTone: "friendly", personalDialect: "egyptian", personalEmoji: "normal",
+  personalReplyStyle: "natural", personalGreeting: "", personalMediaUnderstanding: true, personalFollowUp: false
 };
 
 const app = initializeApp(firebaseConfig);
@@ -455,16 +544,16 @@ function saveDebounced(patch) {
 
 function renderSettings() {
   applyingRemote = true;
-  for (const id of ["enabled", "dryRun", "personalEnabled", "businessEnabled", "showTyping", "quietHoursEnabled", "useSavedNames", "askName", "signature", "serviceMobile", "serviceComputer", "serviceDesign", "mediaReplyEnabled", "mediaUnderstanding", "followUpEnabled"]) {
+  for (const id of ["enabled", "dryRun", "personalEnabled", "businessEnabled", "showTyping", "quietHoursEnabled", "useSavedNames", "askName", "signature", "serviceMobile", "serviceComputer", "serviceDesign", "mediaReplyEnabled", "mediaUnderstanding", "followUpEnabled", "businessMediaUnderstanding", "businessFollowUp", "personalMediaUnderstanding", "personalFollowUp"]) {
     $(id).checked = !!settings[id];
   }
-  for (const id of ["personalScope", "businessScope", "aiLevel", "replyStyle", "tone", "dialect", "emojiLevel", "pricePolicy"]) {
+  for (const id of ["personalScope", "businessScope", "aiLevel", "replyStyle", "tone", "dialect", "emojiLevel", "pricePolicy", "businessTone", "businessDialect", "businessEmoji", "businessReplyStyle", "personalTone", "personalDialect", "personalEmoji", "personalReplyStyle"]) {
     for (const btn of $(id).querySelectorAll("button")) {
       btn.classList.toggle("active", btn.dataset.value === (settings[id] ?? DEFAULTS[id]));
     }
   }
   if (document.activeElement !== $("creativity")) $("creativity").value = settings.creativity ?? DEFAULTS.creativity;
-  for (const id of ["blocklist", "extraInstructions", "agentName", "greetingText", "shopAddress", "workingHours", "priceList", "vipNumbers", "handoffKeywords", "mediaReplyText", "businessInstructions", "personalInstructions"]) {
+  for (const id of ["blocklist", "extraInstructions", "agentName", "greetingText", "shopAddress", "workingHours", "priceList", "vipNumbers", "handoffKeywords", "mediaReplyText", "businessInstructions", "personalInstructions", "businessAgentName", "businessGreeting", "personalAgentName", "personalGreeting"]) {
     if (document.activeElement !== $(id)) $(id).value = settings[id] || "";
   }
   for (const id of ["maxRepliesPerChatPerHour", "maxRepliesPerAccountPerHour", "maxRepliesPerAccountPerDay",
@@ -559,7 +648,7 @@ function renderStatus(status) {
   }
 }
 
-for (const id of ["enabled", "dryRun", "personalEnabled", "businessEnabled", "showTyping", "quietHoursEnabled", "useSavedNames", "askName", "signature", "serviceMobile", "serviceComputer", "serviceDesign", "mediaReplyEnabled", "mediaUnderstanding", "followUpEnabled"]) {
+for (const id of ["enabled", "dryRun", "personalEnabled", "businessEnabled", "showTyping", "quietHoursEnabled", "useSavedNames", "askName", "signature", "serviceMobile", "serviceComputer", "serviceDesign", "mediaReplyEnabled", "mediaUnderstanding", "followUpEnabled", "businessMediaUnderstanding", "businessFollowUp", "personalMediaUnderstanding", "personalFollowUp"]) {
   $(id).addEventListener("change", (e) => { if (!applyingRemote) save({ [id]: e.target.checked }); });
 }
 for (const id of ["quietStart", "quietEnd"]) {
@@ -572,7 +661,7 @@ for (const id of ["quietStart", "quietEnd"]) {
   }
   select.addEventListener("change", (e) => save({ [id]: Number(e.target.value) }));
 }
-for (const id of ["personalScope", "businessScope", "aiLevel", "replyStyle", "tone", "dialect", "emojiLevel", "pricePolicy"]) {
+for (const id of ["personalScope", "businessScope", "aiLevel", "replyStyle", "tone", "dialect", "emojiLevel", "pricePolicy", "businessTone", "businessDialect", "businessEmoji", "businessReplyStyle", "personalTone", "personalDialect", "personalEmoji", "personalReplyStyle"]) {
   for (const btn of $(id).querySelectorAll("button")) {
     btn.addEventListener("click", () => save({ [id]: btn.dataset.value }).then(renderSettings));
   }
@@ -604,7 +693,7 @@ $("testBtn").addEventListener("click", async () => {
     requestedAt: new Date().toISOString(), reply: "", answeredAt: "", error: ""
   });
 });
-for (const id of ["blocklist", "extraInstructions", "agentName", "greetingText", "shopAddress", "workingHours", "priceList", "vipNumbers", "handoffKeywords", "mediaReplyText", "businessInstructions", "personalInstructions"]) {
+for (const id of ["blocklist", "extraInstructions", "agentName", "greetingText", "shopAddress", "workingHours", "priceList", "vipNumbers", "handoffKeywords", "mediaReplyText", "businessInstructions", "personalInstructions", "businessAgentName", "businessGreeting", "personalAgentName", "personalGreeting"]) {
   $(id).addEventListener("input", (e) => saveDebounced({ [id]: e.target.value }));
 }
 for (const id of ["maxRepliesPerChatPerHour", "maxRepliesPerAccountPerHour", "maxRepliesPerAccountPerDay"]) {

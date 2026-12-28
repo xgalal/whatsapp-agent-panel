@@ -50,6 +50,7 @@
   .err{color:var(--red);font-size:14px;margin-top:14px;line-height:1.7}
   .hidden{display:none!important}
   .signout{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+  .textin{width:100%;margin-top:8px;background:var(--panel2);border:1px solid var(--border);border-radius:12px;color:var(--text);font:inherit;padding:11px 13px;box-sizing:border-box}
   .numin{width:84px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;color:var(--text);font:inherit;padding:9px;text-align:center;flex:none}
   .guard{display:flex;gap:9px;padding:7px 0;font-size:14px;line-height:1.6}
   .guard b{color:var(--green);flex:none}
@@ -160,8 +161,8 @@
         <input type="number" class="numin" id="historyLimit" min="4" max="60">
       </div>
       <div class="row" style="margin-top:12px">
-        <div>يقف كام ساعة لو رديت بنفسك</div>
-        <input type="number" class="numin" id="manualPauseHours" min="0" max="72" step="0.5">
+        <div>يقف كام دقيقة لو رديت بنفسك</div>
+        <input type="number" class="numin" id="manualPauseMinutes" min="0" max="1440" step="5">
       </div>
       <div class="row" style="margin-top:12px">
         <div>يقف كام ساعة بعد التحويل ليك</div>
@@ -192,6 +193,95 @@
     <div class="card">
       <div class="title">🕐 آخر نشاط</div>
       <div id="activityList" style="margin-top:8px"><div class="hint">لسه ما اتزامنتش</div></div>
+    </div>
+
+    <div class="card">
+      <div class="title">🎭 شخصية الوكيل</div>
+      <div class="hint">اسم الوكيل اللي بيعرّف بيه نفسه</div>
+      <input type="text" id="agentName" class="textin" placeholder="ألكس">
+      <div class="hint" style="margin-top:14px">النبرة</div>
+      <div class="seg" id="tone">
+        <button data-value="professional">مهني</button>
+        <button data-value="friendly">ودود</button>
+        <button data-value="light">هزار خفيف</button>
+        <button data-value="formal">رسمي</button>
+      </div>
+      <div class="hint" style="margin-top:14px">اللهجة</div>
+      <div class="seg" id="dialect">
+        <button data-value="egyptian">مصري</button>
+        <button data-value="fusha">فصحى مبسطة</button>
+        <button data-value="mirror">نفس لغة العميل</button>
+      </div>
+      <div class="hint" style="margin-top:14px">الإيموجي</div>
+      <div class="seg" id="emojiLevel">
+        <button data-value="none">ممنوع</button>
+        <button data-value="few">قليل</button>
+        <button data-value="normal">عادي</button>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <div>ينادي الناس بالاسم اللي انت مسجلهم بيه<div class="hint">من جهات اتصالك، مش من بروفايلهم</div></div>
+        <label class="switch"><input type="checkbox" id="useSavedNames"><span class="track"></span></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>يسأل الرقم الجديد عن اسمه</div>
+        <label class="switch"><input type="checkbox" id="askName"><span class="track"></span></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>يوقّع كل رد باسمه</div>
+        <label class="switch"><input type="checkbox" id="signature"><span class="track"></span></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>أقصى طول للرد (حرف)</div>
+        <input type="number" class="numin" id="maxReplyChars" min="100" max="1500" step="50">
+      </div>
+      <div class="hint" style="margin-top:14px">تحية أول رد (اختياري)</div>
+      <textarea id="greetingText" placeholder="مثال: أهلًا بيك عند جلال، أنا ألكس مساعده" style="min-height:56px"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="title">🏪 معلومات الشغل</div>
+      <div class="hint">الخدمات اللي الوكيل يعرضها</div>
+      <div class="row" style="margin-top:10px">
+        <div>صيانة موبايلات</div>
+        <label class="switch"><input type="checkbox" id="serviceMobile"><span class="track"></span></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>صيانة كمبيوتر ولابتوب</div>
+        <label class="switch"><input type="checkbox" id="serviceComputer"><span class="track"></span></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>تصميم جرافيك</div>
+        <label class="switch"><input type="checkbox" id="serviceDesign"><span class="track"></span></label>
+      </div>
+      <div class="hint" style="margin-top:14px">العنوان اللي يقوله للناس (سيبه فاضي لو مش عاوزه يقول عنوان)</div>
+      <input type="text" id="shopAddress" class="textin" placeholder="مثال: بني عبيد – الدقهلية">
+      <div class="hint" style="margin-top:12px">مواعيد الشغل اللي يقولها</div>
+      <input type="text" id="workingHours" class="textin" placeholder="مثال: كل يوم من 12 الضهر لـ 12 بالليل">
+      <div class="hint" style="margin-top:14px">الأسعار</div>
+      <div class="seg" id="pricePolicy">
+        <button data-value="after_check">بعد الفحص</button>
+        <button data-value="never">ما يقولش خالص</button>
+        <button data-value="list">من قائمة أسعاري</button>
+      </div>
+      <div class="hint" style="margin-top:12px">قائمة الأسعار (كل خدمة وسعرها في سطر، هيقول منها بالظبط)</div>
+      <textarea id="priceList" placeholder="مثال:&#10;تغيير شاشة: حسب النوع&#10;سوفت وير: 150 جنيه&#10;بوستر سوشيال ميديا: 100 جنيه"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="title">⚙️ قواعد خاصة</div>
+      <div class="hint">أرقام مهمة VIP — يحوّلها ليك فورًا من غير ما يرد بنفسه (كل رقم في سطر)</div>
+      <textarea id="vipNumbers" placeholder="01xxxxxxxxx" style="min-height:56px"></textarea>
+      <div class="hint" style="margin-top:12px">كلمات لو ظهرت يحوّل المحادثة ليك فورًا (كل كلمة في سطر)</div>
+      <textarea id="handoffKeywords" placeholder="مثال:&#10;محامي&#10;قسط" style="min-height:56px"></textarea>
+      <div class="row" style="margin-top:16px">
+        <div>يرد على الصور والفويس<div class="hint">برسالة ثابتة تطلب الكتابة، بدل ما يسكت</div></div>
+        <label class="switch"><input type="checkbox" id="mediaReplyEnabled"><span class="track"></span></label>
+      </div>
+      <textarea id="mediaReplyText" placeholder="نص الرد على الصور والفويس" style="min-height:56px;margin-top:10px"></textarea>
+      <div class="hint" style="margin-top:14px">تعليمات خاصة لحساب البيزنس بس</div>
+      <textarea id="businessInstructions" placeholder="مثال: ركّز على طلبات الصيانة والتصميم" style="min-height:56px"></textarea>
+      <div class="hint" style="margin-top:12px">تعليمات خاصة للحساب العادي بس</div>
+      <textarea id="personalInstructions" placeholder="مثال: لو حد من أهلي قال إنه عايزني، حوّله ليا فورًا" style="min-height:56px"></textarea>
     </div>
 
     <div class="card">
@@ -301,7 +391,14 @@ const DEFAULTS = {
   minDelaySeconds: 1.5, maxDelaySeconds: 4.5, minGapSeconds: 2.5,
   showTyping: true, quietHoursEnabled: false, quietStart: 2, quietEnd: 7,
   aiLevel: "smart", replyStyle: "natural", creativity: 67,
-  historyLimit: 30, manualPauseHours: 3, handoffPauseHours: 6
+  historyLimit: 30, manualPauseMinutes: 30, handoffPauseHours: 6,
+  agentName: "ألكس", tone: "professional", dialect: "egyptian", emojiLevel: "few",
+  useSavedNames: true, askName: false, signature: false, maxReplyChars: 700, greetingText: "",
+  serviceMobile: true, serviceComputer: true, serviceDesign: true,
+  shopAddress: "", workingHours: "", pricePolicy: "after_check", priceList: "",
+  vipNumbers: "", handoffKeywords: "", mediaReplyEnabled: true,
+  mediaReplyText: "وصلتني رسالتك، بس أنا بقدر أقرا الكلام المكتوب بس. اكتب لي طلبك هنا وأنا أساعدك على طول، ولو الموضوع محتاج جلال نفسه هبلغه.",
+  businessInstructions: "", personalInstructions: ""
 };
 
 const app = initializeApp(firebaseConfig);
@@ -337,21 +434,21 @@ function saveDebounced(patch) {
 
 function renderSettings() {
   applyingRemote = true;
-  for (const id of ["enabled", "dryRun", "personalEnabled", "businessEnabled", "showTyping", "quietHoursEnabled"]) {
+  for (const id of ["enabled", "dryRun", "personalEnabled", "businessEnabled", "showTyping", "quietHoursEnabled", "useSavedNames", "askName", "signature", "serviceMobile", "serviceComputer", "serviceDesign", "mediaReplyEnabled"]) {
     $(id).checked = !!settings[id];
   }
-  for (const id of ["personalScope", "businessScope", "aiLevel", "replyStyle"]) {
+  for (const id of ["personalScope", "businessScope", "aiLevel", "replyStyle", "tone", "dialect", "emojiLevel", "pricePolicy"]) {
     for (const btn of $(id).querySelectorAll("button")) {
       btn.classList.toggle("active", btn.dataset.value === (settings[id] ?? DEFAULTS[id]));
     }
   }
   if (document.activeElement !== $("creativity")) $("creativity").value = settings.creativity ?? DEFAULTS.creativity;
-  for (const id of ["blocklist", "extraInstructions"]) {
+  for (const id of ["blocklist", "extraInstructions", "agentName", "greetingText", "shopAddress", "workingHours", "priceList", "vipNumbers", "handoffKeywords", "mediaReplyText", "businessInstructions", "personalInstructions"]) {
     if (document.activeElement !== $(id)) $(id).value = settings[id] || "";
   }
   for (const id of ["maxRepliesPerChatPerHour", "maxRepliesPerAccountPerHour", "maxRepliesPerAccountPerDay",
                     "minDelaySeconds", "maxDelaySeconds", "minGapSeconds", "quietStart", "quietEnd",
-                    "historyLimit", "manualPauseHours", "handoffPauseHours"]) {
+                    "historyLimit", "manualPauseMinutes", "handoffPauseHours", "maxReplyChars"]) {
     if (document.activeElement !== $(id)) $(id).value = settings[id] ?? DEFAULTS[id];
   }
   applyingRemote = false;
@@ -432,7 +529,7 @@ function renderStatus(status) {
   }
 }
 
-for (const id of ["enabled", "dryRun", "personalEnabled", "businessEnabled", "showTyping", "quietHoursEnabled"]) {
+for (const id of ["enabled", "dryRun", "personalEnabled", "businessEnabled", "showTyping", "quietHoursEnabled", "useSavedNames", "askName", "signature", "serviceMobile", "serviceComputer", "serviceDesign", "mediaReplyEnabled"]) {
   $(id).addEventListener("change", (e) => { if (!applyingRemote) save({ [id]: e.target.checked }); });
 }
 for (const id of ["quietStart", "quietEnd"]) {
@@ -445,15 +542,16 @@ for (const id of ["quietStart", "quietEnd"]) {
   }
   select.addEventListener("change", (e) => save({ [id]: Number(e.target.value) }));
 }
-for (const id of ["personalScope", "businessScope", "aiLevel", "replyStyle"]) {
+for (const id of ["personalScope", "businessScope", "aiLevel", "replyStyle", "tone", "dialect", "emojiLevel", "pricePolicy"]) {
   for (const btn of $(id).querySelectorAll("button")) {
     btn.addEventListener("click", () => save({ [id]: btn.dataset.value }).then(renderSettings));
   }
 }
 $("creativity").addEventListener("change", (e) => save({ creativity: Number(e.target.value) }));
-for (const id of ["historyLimit", "manualPauseHours", "handoffPauseHours"]) {
+for (const id of ["historyLimit", "manualPauseMinutes", "handoffPauseHours", "maxReplyChars"]) {
   $(id).addEventListener("change", (e) => {
-    const value = Math.min(72, Math.max(0, Number(e.target.value) || DEFAULTS[id]));
+    const cap = id === "maxReplyChars" ? 1500 : id === "manualPauseMinutes" ? 1440 : 72;
+    const value = Math.min(cap, Math.max(0, Number(e.target.value) || DEFAULTS[id]));
     e.target.value = value;
     save({ [id]: value });
   });
@@ -476,7 +574,7 @@ $("testBtn").addEventListener("click", async () => {
     requestedAt: new Date().toISOString(), reply: "", answeredAt: "", error: ""
   });
 });
-for (const id of ["blocklist", "extraInstructions"]) {
+for (const id of ["blocklist", "extraInstructions", "agentName", "greetingText", "shopAddress", "workingHours", "priceList", "vipNumbers", "handoffKeywords", "mediaReplyText", "businessInstructions", "personalInstructions"]) {
   $(id).addEventListener("input", (e) => saveDebounced({ [id]: e.target.value }));
 }
 for (const id of ["maxRepliesPerChatPerHour", "maxRepliesPerAccountPerHour", "maxRepliesPerAccountPerDay"]) {
